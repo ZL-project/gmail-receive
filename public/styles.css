@@ -1,0 +1,83 @@
+:root {
+  color: #18352f; background: #f3f8f6; font-family: "DM Sans", "Noto Sans SC", system-ui, sans-serif;
+  font-synthesis: none; --ink: #18352f; --muted: #758c86; --line: rgba(30, 73, 63, .1);
+  --green: #2f7665; --soft-green: #dcece6; --paper: rgba(255, 255, 255, .78);
+  --shadow: 0 24px 70px rgba(44, 88, 76, .09);
+}
+* { box-sizing: border-box; }
+body { min-width: 320px; min-height: 100vh; margin: 0; overflow-x: hidden; }
+button { font: inherit; }
+.ambient { position: fixed; z-index: -1; border-radius: 999px; pointer-events: none; }
+.ambient-one { width: 440px; height: 440px; top: -230px; right: -100px; background: radial-gradient(circle, rgba(173,220,202,.55), transparent 70%); }
+.ambient-two { width: 360px; height: 360px; bottom: -190px; left: -120px; background: radial-gradient(circle, rgba(202,227,216,.45), transparent 70%); }
+.shell { width: min(1180px, calc(100% - 40px)); margin: auto; padding: 30px 0 48px; }
+.topbar, .hero, .panel-heading, .sender-row { display: flex; align-items: center; }
+.topbar { justify-content: space-between; }
+.brand { display: flex; gap: 11px; align-items: center; color: var(--ink); font-size: 20px; font-weight: 600; text-decoration: none; }
+.brand-mark { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 13px; color: white; background: var(--green); box-shadow: 0 8px 22px rgba(47,118,101,.2); }
+.brand-mark svg { width: 23px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.connection { display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: rgba(255,255,255,.55); font-size: 12px; backdrop-filter: blur(12px); }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #e5a94f; box-shadow: 0 0 0 4px rgba(229,169,79,.12); }
+.connection.connected .status-dot { background: #4aaa7f; box-shadow: 0 0 0 4px rgba(74,170,127,.12); }
+.connection.error .status-dot { background: #db6c68; box-shadow: 0 0 0 4px rgba(219,108,104,.12); }
+.hero { justify-content: space-between; gap: 30px; padding: 70px 8px 36px; }
+.eyebrow { margin: 0 0 10px; color: #75a496; font-size: 11px; font-weight: 600; letter-spacing: .2em; }
+h1 { margin: 0; color: var(--ink); font-family: "Noto Sans SC", sans-serif; font-size: clamp(31px,4vw,48px); font-weight: 500; letter-spacing: -.05em; line-height: 1.15; }
+.subtitle { margin: 16px 0 0; color: var(--muted); font-size: 14px; }
+.counter-card { display: grid; min-width: 120px; padding: 18px 22px; border: 1px solid rgba(255,255,255,.9); border-radius: 20px; background: rgba(255,255,255,.48); box-shadow: 0 12px 40px rgba(51,94,82,.06); text-align: center; backdrop-filter: blur(12px); }
+.counter-card span { color: var(--green); font-size: 30px; font-weight: 500; line-height: 1; }
+.counter-card small { margin-top: 7px; color: var(--muted); }
+.mail-layout { display: grid; grid-template-columns: 390px minmax(0,1fr); min-height: 570px; overflow: hidden; border: 1px solid rgba(255,255,255,.9); border-radius: 28px; background: var(--paper); box-shadow: var(--shadow); backdrop-filter: blur(20px); }
+.mail-list-panel { border-right: 1px solid var(--line); background: rgba(249,252,251,.52); }
+.panel-heading { justify-content: space-between; height: 73px; padding: 0 24px; border-bottom: 1px solid var(--line); }
+.panel-heading h2 { margin: 0; font-size: 15px; }
+.icon-button { display: grid; width: 34px; height: 34px; padding: 0; place-items: center; border: 0; border-radius: 10px; color: var(--muted); background: transparent; cursor: pointer; transition: .16s; }
+.icon-button:hover { color: var(--green); background: var(--soft-green); }
+.icon-button svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.icon-button.loading svg { animation: spin .8s linear infinite; }
+.mail-list { max-height: 660px; overflow-y: auto; }
+.mail-item { display: block; width: 100%; padding: 19px 23px; border: 0; border-bottom: 1px solid var(--line); color: inherit; background: transparent; text-align: left; cursor: pointer; transition: background .15s; }
+.mail-item:hover { background: rgba(226,240,234,.5); }
+.mail-item.active { background: rgba(214,234,226,.64); box-shadow: inset 3px 0 var(--green); }
+.mail-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mail-sender { overflow: hidden; font-size: 13px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.mail-time { flex: none; color: #91a49f; font-size: 11px; }
+.mail-subject { margin: 8px 0 5px; overflow: hidden; font-size: 14px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.mail-preview { margin: 0; overflow: hidden; color: var(--muted); font-size: 12px; line-height: 1.6; text-overflow: ellipsis; white-space: nowrap; }
+.empty-state { display: flex; min-height: 390px; flex-direction: column; align-items: center; justify-content: center; color: var(--muted); text-align: center; }
+.empty-state[hidden] { display: none; }
+.empty-icon { display: grid; width: 66px; height: 66px; margin-bottom: 16px; place-items: center; border-radius: 22px; color: #74a596; background: var(--soft-green); }
+.empty-icon svg { width: 34px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.empty-state strong { color: var(--ink); font-size: 14px; }
+.empty-state p { margin: 6px 0; font-size: 12px; }
+.reader { min-width: 0; background: rgba(255,255,255,.54); }
+.reader-placeholder { display: flex; min-height: 570px; flex-direction: column; align-items: center; justify-content: center; color: var(--muted); }
+.reader-placeholder span { color: #5f7b74; font-size: 15px; font-weight: 500; }
+.reader-placeholder p { margin: 7px 0; font-size: 12px; }
+.reader:not(.empty) .reader-placeholder { display: none; }
+.reader-content { padding: 36px clamp(28px,5vw,58px) 48px; }
+.reader-date { margin: 0 0 11px; color: #8aa099; font-size: 11px; }
+.reader-header h2 { margin: 0; color: #193a32; font-family: "Noto Sans SC", sans-serif; font-size: clamp(22px,3vw,30px); font-weight: 500; line-height: 1.45; }
+.sender-row { gap: 12px; margin-top: 27px; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
+.avatar { display: grid; width: 42px; height: 42px; flex: none; place-items: center; border-radius: 14px; color: white; background: linear-gradient(135deg,#4d8d7d,#7eb5a8); font-weight: 600; }
+.sender-row strong { display: block; font-size: 13px; }
+.sender-row p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+.reader-body { padding: 30px 0; color: #39534d; font-family: "Noto Sans SC", sans-serif; font-size: 14px; line-height: 1.95; overflow-wrap: anywhere; white-space: pre-wrap; }
+.attachments { padding-top: 20px; border-top: 1px solid var(--line); }
+.attachments-title { margin-bottom: 12px; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .08em; }
+.attachment { display: inline-flex; margin: 0 8px 8px 0; padding: 9px 11px; border-radius: 10px; color: #4d6c64; background: #edf5f2; font-size: 11px; }
+.toast { position: fixed; right: 28px; bottom: 28px; z-index: 10; padding: 13px 18px; border-radius: 12px; color: white; background: #245e51; box-shadow: 0 12px 32px rgba(29,78,66,.24); font-size: 13px; opacity: 0; pointer-events: none; transform: translateY(12px); transition: .22s; }
+.toast.show { opacity: 1; transform: translateY(0); }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width:800px) {
+  .shell { width: min(100% - 24px,620px); padding-top: 18px; }
+  .hero { padding: 50px 4px 28px; } .counter-card { display: none; }
+  .mail-layout { grid-template-columns: 1fr; border-radius: 22px; }
+  .mail-list-panel { border-right: 0; } .reader { border-top: 1px solid var(--line); }
+  .reader.empty { display: none; } .mail-list { max-height: 460px; }
+}
+@media (max-width:480px) {
+  .connection { max-width: 180px; } #connectionText { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hero { padding-top: 42px; } .subtitle { max-width: 300px; line-height: 1.7; }
+  .reader-content { padding: 28px 22px 40px; } .toast { right: 16px; bottom: 16px; }
+}
